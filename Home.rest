@@ -24,4 +24,3 @@ ToughRADIUS主站点:http://www.toughradius.net
 
 ToughRADIUS交流社区:http://forum.toughradius.net
 
-ToughRADIUS QQ交流群：247860313
