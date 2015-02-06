@@ -4,7 +4,7 @@
    contain the root `toctree` directive.
 
 
-ToughRADIUS手册
+ToughRADIUS
 =======================================
 
 简介
