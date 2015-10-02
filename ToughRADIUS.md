@@ -1,6 +1,6 @@
 # ToughRADIUS快速指南
 
-> 最简单实用的 ToughRADIUS 说明书* 
+> 最简单实用的 ToughRADIUS 说明书
 
 ## 概述
 
