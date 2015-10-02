@@ -19,8 +19,11 @@ ToughRADIUS提供了RADIUS核心服务引擎与Web管理控制台,用户自助�
 ToughRADIUS主要采用了Docker镜像部署的模式，ToughRADIUS的镜像基础是CentOS 7。
 
 > 我们可以把Docker看作一个软件集装箱，半世纪之前，集装箱发挥了巨大的力量，改变了整个运输产业，也改变了人们的生活。而Docker就类似这样一个集装箱工具，只不过他封装的是软件。
+
 > 还记得linux安装lamp的经历吗？现在可以对各种安装配置apache，php等繁琐的工作说再见了。
+
 > 我们把ToughRADIUS相关的配置，运行依赖环境等全部打包在一个“Docker集装箱”里，我们只需要在我们的服务器上简单的安装一个支持运行“Docker集装箱”的环境，那么我们不用去折腾各种运行环境搭建就能简单的让ToughRADIUS跑起来。
+
 > 通常我们把封装了软件应用的“Docker集装箱”叫做镜像，有点类似你可能了解的ISO文件。
 
 ### Docker 安装
@@ -34,18 +37,23 @@ ToughRADIUS主要采用了Docker镜像部署的模式，ToughRADIUS的镜像基�
 *CentOS 7*
 
 > $ sudo yum install docker
+
 > $ sudo service docker start 
 
 *Ubuntu*
 
 > $ sudo apt-get update
+
 > $ sudo apt-get install docker.io
+
 > $ sudo ln -sf /usr/bin/docker.io /usr/local/bin/docker
+
 > $ sudo sed -i '$acomplete -F _docker docker' /etc/bash_completion.d/docker.io 
 
 *Windows*
 
 > 请下载[Windows安装文件](https://github.com/boot2docker/windows-installer/releases/download/v1.8.0/docker-install.exe)：[https://github.com/boot2docker/windows-installer/releases/download/v1.8.0/docker-install.exe](https://github.com/boot2docker/windows-installer/releases/download/v1.8.0/docker-install.exe)
+
 > 注意：Window下的Docker服务是借助虚拟机来实现的，性能上远不如使用linux主机。
 
 ### Docker 容器创建
@@ -55,8 +63,11 @@ ToughRADIUS主要采用了Docker镜像部署的模式，ToughRADIUS的镜像基�
 > $ docker run -d --name trserver --net host toughstruct/toughradius:latest 
 
 这样我们的服务就已经运行了。我们可以通过浏览器来访问我们的应用了。
+
 营业管理：http://ipaddr:1816   管理权限 admin/root
+
 自助服务：http://ipaddr:1817 
+
 系统管理：http://ipaddr:1819   管理权限 ctlman/ctlroot
 
 ### 容器的基本管理
@@ -82,9 +93,14 @@ ToughRADIUS主要采用了Docker镜像部署的模式，ToughRADIUS的镜像基�
 ## 感谢
 
 很感谢你能耐心的看完这篇文档。
+
 及时向我们反馈问题是对我们最大的支持。
+
 向我们发送邮件：support@toughstruct.com
+
 加入我们的QQ交流群组：464025428，247860313
+
 访问我们的网站：http://www.toughstruct.com
+
 如果觉得不错，你可以分享给朋友，如果觉得不好，请告诉我们。
 
