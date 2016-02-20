@@ -1,5 +1,3 @@
-# ToughRADIUS快速指南
-
 ## 准备
 
 一台完整的服务器，或者远程VPS，给服务器安装Linux系统，CentOS6以上，ubuntu13以上，或者其他你自己熟悉的Linux发行版。
