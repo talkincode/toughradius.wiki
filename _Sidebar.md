@@ -7,7 +7,8 @@
 ========================
 
 - [toughradius-modules](https://github.com/talkincode/ToughRADIUS/wiki/toughradius-modules)
-
+- [toughradius-adapter-redis](https://github.com/talkincode/ToughRADIUS/wiki/toughradius-adapter-redis)
+- [toughradius-adapter-mysql](https://github.com/talkincode/ToughRADIUS/wiki/toughradius-adapter-mysql)
 
 开发手册
 ========================
