@@ -6,7 +6,7 @@
 第三方模块
 ========================
 
-- [toughradius-modules]()
+- [toughradius-modules](https://github.com/talkincode/ToughRADIUS/wiki/toughradius-modules)
 
 
 开发手册
