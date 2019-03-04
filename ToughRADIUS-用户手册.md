@@ -1,1 +1,0 @@
-ToughRADIUS 是一个基于Python开发的开源Radius服务软件，实现了标准的Radius协议，并支持扩展。和freeRADIUS比较类似，但更易于使用可扩展开发。
