@@ -1,8 +1,8 @@
 介绍
 =========================
 
-[关于 TOUGHRADIUS](home)
-[开源许可](license)
+- [关于 TOUGHRADIUS](home)
+- [开源许可](license)
 
 用户指南
 ========================
