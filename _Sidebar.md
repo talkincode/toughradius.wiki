@@ -3,6 +3,7 @@
 
 - [关于 TOUGHRADIUS](home)
 - [开源许可](license)
+- [功能列表](features)
 
 用户指南
 ========================
