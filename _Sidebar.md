@@ -1,7 +1,7 @@
 介绍
 =========================
 
-- [关于 TOUGHRADIUS](home)
+- [关于](home)
 - [开源许可](license)
 - [功能列表](features)
 - [网络拓扑](topology)
