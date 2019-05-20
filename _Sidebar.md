@@ -5,12 +5,7 @@
 - [开源许可](license)
 - [功能列表](features)
 - [网络拓扑](topology)
-
-测试工具
-========================
-
-- [GUI 测试工具](https://github.com/jamiesun/RadiusTester)
-- [命令行测试工具](https://github.com/talkincode/JRadiusTester)
+- [测试工具集](tester)
 
 用户指南
 ========================
