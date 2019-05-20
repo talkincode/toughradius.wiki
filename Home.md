@@ -1,143 +1,153 @@
-# TOUGHRADIUS
+# 关于 TOUGHRADIUS 
 
 
-ToughRADIUS is a Radius server software developed based on Java & SpringBoot (since v6.x), which implements the standard Radius protocol and supports the extension of Radius protocol.
+                 )                        )   (                (       (              (
+      *   )   ( /(            (        ( /(   )\ )     (       )\ )    )\ )           )\ )              (
+    ` )  /(   )\())      (    )\ )     )\()) (()/(     )\     (()/(   (()/(      (   (()/(     (   (    )\ )
+     ( )(_)) ((_)\       )\  (()/(    ((_)\   /(_)) ((((_)(    /(_))   /(_))     )\   /(_))    )\  )\  (()/(
+    (_(_())    ((_)   _ ((_)  /(_))_   _((_) (_))    )\ _ )\  (_))_   (_))    _ ((_) (_))     ((_)((_)  /(_))
+    |_   _|   / _ \  | | | | (_)) __| | || | | _ \   (_)_\(_)  |   \  |_ _|  | | | | / __|    \ \ / /  (_) /
+      | |    | (_) | | |_| |   | (_ | | __ | |   /    / _ \    | |) |  | |   | |_| | \__ \     \ V /    / _ \
+      |_|     \___/   \___/     \___| |_||_| |_|_\   /_/ \_\   |___/  |___|   \___/  |___/      \_/     \___/
 
-ToughRADIUS can be understood as a Radius middleware, and it does not implement all of the business functions. But it's easy to Easier to extended development.
+                                              /)
+        _   __   __   _    _/_  ___       _  (/   _  _/_  __      _ _/_      _  ______
+        (_(/ (_(/ (_(/  .  (__ (_) (_(_  (_/_/ )_/_)_(__ / (_(_(_(__(__  .  (__(_) // (_
+                                        .-/
+                                       (_/
 
-ToughRADIUS is similar to freeRADIUS, But it's simpler to use, Easier to extended development.
 
-## install
+TOUGHRADIUS 是一个开源的Radius服务软件，支持标准RADIUS协议（RFC 2865, RFC 2866），提供完整的AAA实现。支持灵活的策略管理，支持各种主流接入设备并轻松扩展，具备丰富的计费策略支持。
 
-### System environment dependence
+至 6.x 版本开始，基于Java语言重新开发。提供了一个高性能的 RADIUS 处理引擎，同时提供了一个简洁易用的 WEB管理界面，可以轻松上手。
 
-operating system
+TOUGHRADIUS 的功能类似于 freeRADIUS，但它使用起来更简单，更易于扩展开发。
 
-- Linux
-- Windows
-- MacOS
+## 快速开始
 
-java version: 1.8+
+### 系统环境依赖
 
-database server
+- 操作系统：支持跨平台部署 （Linux，Windows，MacOS等）
+- java 版本: 1.8或更高
+- 数据库服务器：MySQL/MariaDB
 
-MySQL/MariaDB
+### 数据库初始化
 
-### Database init
+> 首先确保你的数据库服务器已经运行
 
-> First confirm that the database has started
+运行创建数据库脚本以及创建专用用户
 
-create database
-
-    create database toughradius DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+    create database toughradius DEFAULT CHARACTER SET utf8 COLLATE utf8mb4_unicode_ci;
     GRANT ALL ON toughradius.* TO raduser@'127.0.0.1' IDENTIFIED BY 'radpwd' WITH GRANT OPTION;FLUSH PRIVILEGES;
 
-create tables
+创建数据库表
 
-    CREATE TABLE `tr_bras` (
-      `id` INT(11) NOT NULL AUTO_INCREMENT,
-      `identifier` VARCHAR(128) NULL DEFAULT NULL,
-      `name` VARCHAR(64) NOT NULL,
-      `ipaddr` VARCHAR(32) NULL DEFAULT NULL,
-      `vendor_id` VARCHAR(32) NOT NULL,
-      `secret` VARCHAR(64) NOT NULL,
-      `coa_port` INT(11) NOT NULL,
-      `auth_limit` INT(11) NULL DEFAULT NULL,
-      `acct_limit` INT(11) NULL DEFAULT NULL,
-      `status` ENUM('enabled','disabled') NULL DEFAULT NULL,
-      `remark` VARCHAR(512) NULL DEFAULT NULL,
-      `create_time` DATETIME NOT NULL,
-      PRIMARY KEY (`id`),
-      INDEX `ix_tr_bras_identifier` (`identifier`),
-      INDEX `ix_tr_bras_ipaddr` (`ipaddr`)
-    )
-      COLLATE='utf8_general_ci'
-      ENGINE=InnoDB
-    ;
-    
-    CREATE TABLE `tr_config` (
-      `id` INT(11) NOT NULL AUTO_INCREMENT,
-      `type` VARCHAR(32) NOT NULL,
-      `name` VARCHAR(128) NOT NULL,
-      `value` VARCHAR(255) NULL DEFAULT NULL,
-      `remark` VARCHAR(255) NULL DEFAULT NULL,
-      PRIMARY KEY (`id`)
-    )
-      COLLATE='utf8_general_ci'
-      ENGINE=InnoDB
-    ;
-    
-    
-    CREATE TABLE `tr_subscribe` (
-      `id` INT(11) NOT NULL AUTO_INCREMENT,
-       `node_id` INT(11) NOT NULL DEFAULT 0,
-       `area_id` int(11) NOT NULL DEFAULT 0,
-      `subscriber` VARCHAR(32) NULL DEFAULT NULL,
-      `realname` VARCHAR(32) NULL DEFAULT NULL,
-      `password` VARCHAR(128) NOT NULL,
-      `bill_type` ENUM('flow','time') NOT NULL DEFAULT 'time',
-      `domain` VARCHAR(128) NULL DEFAULT NULL,
-      `addr_pool` VARCHAR(128) NULL DEFAULT NULL,
-      `policy` VARCHAR(512) NULL DEFAULT NULL,
-      `is_online` INT(11) NULL DEFAULT NULL,
-      `active_num` INT(11) NULL DEFAULT NULL,
-      `flow_amount` BIGINT(20) NULL DEFAULT NULL,
-      `bind_mac` TINYINT(1) NULL DEFAULT NULL,
-      `bind_vlan` TINYINT(1) NULL DEFAULT NULL,
-      `ip_addr` VARCHAR(32) NULL DEFAULT NULL,
-      `mac_addr` VARCHAR(32) NULL DEFAULT NULL,
-      `in_vlan` INT(11) NULL DEFAULT NULL,
-      `out_vlan` INT(11) NULL DEFAULT NULL,
-      `up_rate` DECIMAL(6,3) NULL DEFAULT NULL,
-      `down_rate` DECIMAL(6,3) NULL DEFAULT NULL,
-      `up_peak_rate` DECIMAL(6,3) NULL DEFAULT NULL,
-      `down_peak_rate` DECIMAL(6,3) NULL DEFAULT NULL,
-      `up_rate_code` VARCHAR(32) NULL DEFAULT NULL,
-      `down_rate_code` VARCHAR(32) NULL DEFAULT NULL,
-      `status` ENUM('enabled','disabled') NULL DEFAULT NULL,
-      `remark` VARCHAR(512) NULL DEFAULT NULL,
-      `begin_time` DATETIME NOT NULL,
-      `expire_time` DATETIME NOT NULL,
-      `create_time` DATETIME NOT NULL,
-      `update_time` DATETIME NULL DEFAULT NULL,
-      PRIMARY KEY (`id`),
-      INDEX `ix_tr_subscribe_subscriber` (`subscriber`),
-      INDEX `ix_tr_subscribe_expire_time` (`expire_time`),
-      INDEX `ix_tr_subscribe_status` (`status`),
-      INDEX `ix_tr_subscribe_create_time` (`create_time`),
-      INDEX `ix_tr_subscribe_update_time` (`update_time`)
-    )
-      COLLATE='utf8_general_ci'
-      ENGINE=InnoDB
-    ;
+    create table if not exists tr_bras
+    (
+        id bigint auto_increment primary key,
+        identifier varchar(128) null,
+        name varchar(64) not null,
+        ipaddr varchar(32) null,
+        vendor_id varchar(32) not null,
+        portal_vendor varchar(32) not null,
+        secret varchar(64) not null,
+        coa_port int not null,
+        ac_port int not null,
+        auth_limit int null,
+        acct_limit int null,
+        status enum('enabled', 'disabled') null,
+        remark varchar(512) null,
+        create_time datetime not null
+    );
 
-insert test data
+    create index ix_tr_bras_identifier on tr_bras (identifier);
+    
+    create index ix_tr_bras_ipaddr on tr_bras (ipaddr);
+    
+    create table if not exists tr_config
+    (
+        id bigint auto_increment primary key,
+        type varchar(32) not null,
+        name varchar(128) not null,
+        value varchar(255) null,
+        remark varchar(255) null
+    );
+    
+    create table if not exists tr_subscribe
+    (
+        id bigint auto_increment primary key,
+        node_id bigint default 0 not null,
+        subscriber varchar(32) null,
+        realname varchar(32) null,
+        password varchar(128) not null,
+        domain varchar(128) null,
+        addr_pool varchar(128) null,
+        policy varchar(512) null,
+        is_online int null,
+        active_num int null,
+        bind_mac tinyint(1) null,
+        bind_vlan tinyint(1) null,
+        ip_addr varchar(32) null,
+        mac_addr varchar(32) null,
+        in_vlan int null,
+        out_vlan int null,
+        up_rate bigint null,
+        down_rate bigint null,
+        up_peak_rate bigint null,
+        down_peak_rate bigint null,
+        up_rate_code varchar(32) null,
+        down_rate_code varchar(32) null,
+        status enum('enabled', 'disabled') null,
+        remark varchar(512) null,
+        begin_time datetime not null,
+        expire_time datetime not null,
+        create_time datetime not null,
+        update_time datetime null
+    );
+    
+    create index ix_tr_subscribe_create_time
+        on tr_subscribe (create_time);
+    
+    create index ix_tr_subscribe_expire_time
+        on tr_subscribe (expire_time);
+    
+    create index ix_tr_subscribe_status
+        on tr_subscribe (status);
+    
+    create index ix_tr_subscribe_subscriber
+        on tr_subscribe (subscriber);
+    
+    create index ix_tr_subscribe_update_time
+        on tr_subscribe (update_time);
+    
+
+插入测试数据
 
     INSERT INTO toughradius.tr_bras
-    (identifier, name, ipaddr, vendor_id, secret, coa_port, auth_limit, acct_limit, STATUS, remark, create_time)
-    VALUES ('radius-tester', 'radius-tester', '127.0.0.1', '14988', 'secret', 3799, 1000, 1000, NULL, '0', '2019-03-01 14:07:46');
-    
+    (identifier, name, ipaddr, vendor_id, portal_vendor,secret, coa_port,ac_port, auth_limit, acct_limit, STATUS, remark, create_time)
+    VALUES ('radius-tester', 'radius-tester', '127.0.0.1', '14988',"cmccv1", 'secret', 3799,2000, 1000, 1000, NULL, '0', '2019-03-01 14:07:46');
+
     INSERT INTO toughradius.tr_subscribe
-    (node_id, area_id, subscriber, realname, password, bill_type, domain, addr_pool, policy, is_online, active_num, flow_amount,
+    (node_id,  subscriber, realname, password, domain, addr_pool, policy, is_online, active_num,
      bind_mac, bind_vlan, ip_addr, mac_addr, in_vlan, out_vlan, up_rate, down_rate, up_peak_rate, down_peak_rate, up_rate_code,
      down_rate_code, status, remark, begin_time, expire_time, create_time, update_time)
-    VALUES (0, 0, 'test01', '', '888888', 'time', null, null, null, null, 10, 0, 0, 0, '', '', 0, 0, 10.000, 10.000, 100.000, 100.000,
+    VALUES (0, 'test01', '', '888888',  null, null, null, null, 10, 0, 0, '', '', 0, 0, 10.000, 10.000, 100.000, 100.000,
             '10', '10', 'enabled', '', '2019-03-01 14:13:02', '2019-03-01 14:13:00', '2019-03-01 14:12:59', '2019-03-01 14:12:56');
             
-### Running the main program
+### 运行主程序
 
-    java -jar -Xms256m -Xmx1024G /opt/toughradius-latest.jar  --spring.profiles.active=prod
+    java -jar -Xms256M -Xmx1024M /opt/toughradius-latest.jar  --spring.profiles.active=prod
     
-> Note the file (toughradius-latest.jar) path
+> 主要 jar 文件（toughradius-latest.jar）的路径
 
-### Linux systemd config
+### Linux  systemd 服务配置
 
-write config files( see scripts dir)
+写入配置文件到指定目录（参见项目script目录文件）
 
     /etc/toughradius.env
     /usr/lib/systemd/system/toughradius.service
 
-Run the following command
+通过以下指令启动服务
 
     systemctl enable toughradius
     systemctl start toughradius
