@@ -29,7 +29,6 @@ TOUGHRADIUS 的功能类似于 freeRADIUS，但它使用起来更简单，更易
 - [TOUGHRADIUS WIKI 文档](https://github.com/talkincode/ToughRADIUS/wiki)
 - [GUI 测试工具](https://github.com/jamiesun/RadiusTester)
 - [命令行测试工具](https://github.com/talkincode/JRadiusTester)
-- [商业支持](http://www.toughstruct.com/)
 - [TLS encryption for RADIUS over TCP (RadSec) 00)](https://tools.ietf.org/id/draft-ietf-radext-radsec-00.html)
 - [TLS encryption for RADIUS over TCP (RadSec) 05](https://tools.ietf.org/html/draft-ietf-radext-radsec-05)
 - [mikrotik RADIUS Client](https://wiki.mikrotik.com/wiki/Manual:RADIUS_Client)
