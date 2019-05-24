@@ -21,6 +21,7 @@
   - [上网日志](manual_ticket)
   - [系统日志](manual_syslog)
 - [使用进阶]()
+  - [RouterOS 对接指南](routeros_config)
 
 
 开发手册
