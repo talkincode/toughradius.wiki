@@ -24,7 +24,7 @@
   - [对接 RADIUS ](routeros_radius_config)
   - [对接 Hotspot](routeros_hotspot_config)
 
-开发手册
+API 接口文档
 ========================
 
 相关链接
