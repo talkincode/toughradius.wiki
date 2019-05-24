@@ -20,9 +20,9 @@
   - [在线查询](manual_online)
   - [上网日志](manual_ticket)
   - [系统日志](manual_syslog)
-- [使用进阶]()
-  - [RouterOS 对接 RADIUS 指南](routeros_radius_config)
-
+- [RouterOS 集成指南]()
+  - [对接 RADIUS ](routeros_radius_config)
+  - [对接 Hotspot](routeros_hotspot_config)
 
 开发手册
 ========================
