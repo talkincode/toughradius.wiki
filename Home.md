@@ -23,6 +23,22 @@ TOUGHRADIUS 是一个开源的Radius服务软件，支持标准RADIUS协议（RF
 
 TOUGHRADIUS 的功能类似于 freeRADIUS，但它使用起来更简单，更易于扩展开发。
 
+
+## 用户指南
+
+- [快速开始](quickstart)
+- [操作手册]()
+  - [控制面板](manual_dashboard)
+  - [系统设置](manual_config)
+  - [BRAS管理](manual_bras)
+  - [用户管理](manual_subscribe)
+  - [在线查询](manual_online)
+  - [上网日志](manual_ticket)
+  - [系统日志](manual_syslog)
+- [RouterOS 集成指南]()
+  - [对接 RADIUS ](routeros_radius_config)
+  - [对接 Hotspot](routeros_hotspot_config)
+
 ## API 接口文档
 
 - [API 接口说明](api_desc)
@@ -32,6 +48,7 @@ TOUGHRADIUS 的功能类似于 freeRADIUS，但它使用起来更简单，更易
 - [在线用户 API](api_online)
 - [上网日志 API](api_ticket)
 - [系统日志 API](api_syslog)
+
 
 ## 链接
 
