@@ -1,5 +1,5 @@
-介绍
-=========================
+Introduces
+================================================
 
 - [Project Profile](home)
 - [open source license](license)
@@ -13,15 +13,15 @@ User Guide
 ==========================================================
 
 - [quickstart](quickstart)
-- [Operational manual] ()
+- [Operational manual]()
   - [control panel](manual_dashboard)
   - [System settings](manual_config)
-  - [BRAS management] (manual_bras)
+  - [BRAS management](manual_bras)
   - [user management](manual_subscribe)
   - [Online query](manual_online)
   - [Web log](manual_ticket)
   - [Syslog](manual_syslog)
-- [RouterOS Integration Guide] ()
+- [RouterOS Integration Guide]()
   - [docking to RADIUS](routeros_radius_config)
   - [Docking Hotspot](routeros_hotspot_config)
 
