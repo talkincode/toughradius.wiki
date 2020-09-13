@@ -1,21 +1,23 @@
-## 快速开始
+## Quick start
 
-### 系统环境依赖
+[中文](quickstart_cn)
 
-- 操作系统：支持跨平台部署 （Linux，Windows，MacOS等）
-- java 版本: 1.8或更高
-- 数据库服务器：MySQL/MariaDB
+### System environment dependency
 
-### 数据库初始化
+- Operating System：Support cross-platform deployment (Linux, Windows, MacOS, etc.)
+- java version: 1.8 or higher
+- Database server: MySQL/MariaDB
 
-> 数据库的安装配置请自行完成,首先确保你的数据库服务器已经运行
+### Database initialization
 
-运行创建数据库脚本以及创建专用用户
+> Please do the installation and configuration yourself, first make sure your database server is running.
+
+Running database creation scripts and creating dedicated users
 
     create database toughradius DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
     GRANT ALL ON toughradius.* TO raduser@'127.0.0.1' IDENTIFIED BY 'radpwd' WITH GRANT OPTION;FLUSH PRIVILEGES;
 
-创建数据库表
+Creating Database Tables
 
     create table if not exists tr_bras
     (
@@ -96,7 +98,7 @@
         on tr_subscribe (update_time);
     
 
-插入测试数据
+Inserting test data
 
     INSERT INTO toughradius.tr_bras
     (identifier, name, ipaddr, vendor_id, portal_vendor,secret, coa_port,ac_port, auth_limit, acct_limit, STATUS, remark, create_time)
@@ -109,30 +111,30 @@
     VALUES (0, 'test01', '', '888888',  null, null, null, null, 10, 0, 0, '', '', 0, 0, 10.000, 10.000, 100.000, 100.000,
             '10', '10', 'enabled', '', '2019-03-01 14:13:02', '2019-03-01 14:13:00', '2019-03-01 14:12:59', '2019-03-01 14:12:56');
             
-### 运行主程序
+### Run the main program
 
-    java -jar -Xms256M -Xmx1024M /opt/toughradius-latest.jar  --spring.profiles.active=prod
+    java -jar -Xms256M -Xmx1024M /opt/toughradius-latest.jar --spring.profiles.active=prod
     
-> 注意 jar 文件（toughradius-latest.jar）的路径
+> Note the path to the jar file (toughradius-latest.jar).
 
-### Linux  systemd 服务配置
+### Linux systemd service configuration
 
 /opt/application-prod.properties
 
-    # web访问端口
+    # web access port
     server.port = 1816
     
-    # 如果启用 https， 取消以下注释即可
+    # If https is enabled, just cancel the following comment
     #server.security.require-ssl=true
     #server.ssl.key-store-type=PKCS12
     #server.ssl.key-store=classpath:toughradius.p12
     #server.ssl.key-store-password=toughstruct
     #server.ssl.key-alias=toughradius
     
-    # 日志配置，可选 logback-prod.xml 或 logback-dev.xml， 日志目录为 /var/toughradius/logs
+    # Log configuration, either logback-prod.xml or logback-dev.xml, logging directory /var/toughradius/logs
     logging.config=classpath:logback-prod.xml
     
-    # 数据库配置
+    # Database configuration
     spring.datasource.url=${RADIUS_DBURL:jdbc:mysql://127.0.0.1:3306/toughradius?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true}
     spring.datasource.username=${RADIUS_DBUSER:raduser}
     spring.datasource.password=${RADIUS_DBPWD:radpwd}
@@ -157,9 +159,9 @@
     [Install]
     WantedBy=multi-user.target
 
-> 如果了解 spring systemd和配置原理，可以根据自己的实际需要进行修改
+> If you understand spring systemd and configuration principles, you can modify it according to your actual needs.
 
-通过以下指令启动服务
+Start the service with the following commands
 
     systemctl enable toughradius
     systemctl start toughradius
