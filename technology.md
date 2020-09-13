@@ -1,6 +1,6 @@
 ## Technology realization
 
-[中文]
+[中文](technology_cn)
 
 ### RADIUS technology
 
