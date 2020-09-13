@@ -1,23 +1,28 @@
-## 技术实现
+## Technology realization
 
-### RADIUS技术
+[中文]
 
-RADIUS ( Remote Authentication Dial In User Service 远程认证拨号用户服务 )是一种在网络接入设备和认证服务器之间承载认证、授权、计费（AAA）和配置信息的协议。RADIUS 协议是在认证、授权、计费方面应用最为广泛的协议之一具有以下特点：
+### RADIUS technology
 
-- 客户端/服务器结构
-- 采用共享密钥保证网络传输安全性
-- 良好的可扩展性
-- 认证机制灵活
+RADIUS (Remote Authentication Dial In User Service) is a protocol for carrying authentication, authorization, billing (AAA) and configuration information between a network access device and an authentication server. One of the most extensive agreements has the following characteristics.
 
-RADIUS 协议承载于UDP 之上官方指定端口号为认证授权端口1812，计费端口1813。RADIUS 协议通过ISO标准定义，详情见《RFC2865》、《RFC2866》相关文档。
+- Client/Server Architecture
+- Using shared keys to secure network transmissions
+- Good scalability
+- Flexible certification mechanism
 
-### Portal技术
+The RADIUS protocol is defined by the ISO standard, see the RFC2865 and RFC2866 documents for details.
 
-Portal在英语中是入口的意思。Portal认证通常也称为Web认证，一般将Portal认证网站称为门户网站。
+### Portal Technology
 
-在传统的组网环境中，用户只要能接入局域网设备，就可以访问网络中的设备或资源，为加强网络资源的安全控制和运营管理，很多情况下需要对用户的访问进行控制。例如，在一些公共场合、小区或公司的网络接入点，提供接入服务的供应商希望只允许付费的合法用户接入，所以供应商为每个用户提供一个接入网络的账号和密码。另外，一些企业会提供一些内部关键资源给外部用户访问，并且希望经过有效认证的用户才可以 访问这些资源。
-现有的802.1x和PPPoE等访问控制方式，都需要客户端的配合，并且只能在接入层对用户的访问进行控制。
+Portal means entrance in English.Portal authentication is also commonly referred to as Web authentication, and Portal authentication sites are generally referred to as portals.
 
-Portal认证技术则提供一种灵活的访问控制方式，不需要安装客户端，就可以在接入层以及需要保护的关键数据入口处实施访问控制。
+In a traditional networking environment, users can access devices or resources in the network as long as they have access to LAN devices, and in order to enhance security control and operational management of network resources, in many cases user access needs to be controlled. For example, in some public places, neighborhoods, or company network access points, the provider providing the access service wants to allow only paid legitimate users to access the network, so the provider provides each user with an account and password to access the network. In addition, some companies will provide access to some internal critical resources to external users and expect that only validly authenticated users will be able to access these resources.
+Existing access control methods, such as 802.1x and PPPoE, require client-side cooperation and can only control user access at the access layer.
+
+Portal authentication technology, on the other hand, provides a flexible access control method that can be implemented at the access layer and at critical data entry points that need to be protected without the need to install clients.
+
+
+
 
 
