@@ -25,7 +25,7 @@ User Guide
   - [docking to RADIUS](routeros_radius_config)
   - [Docking Hotspot](routeros_hotspot_config)
 
-API Interface Documentation
+API Interface
 ==========================================================
 
 - [API Interface Description](api_desc)
