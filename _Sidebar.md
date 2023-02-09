@@ -4,35 +4,27 @@ Introduces
 - [Project Profile](home)
 - [open source license](license)
 
-
-
 User Guide
 ==========================================================
 
 - [quickstart](quickstart)
-- [Docker Related](docker_related)
-- [Operational manual]()
-  - [control panel](manual_dashboard)
-  - [System settings](manual_config)
-  - [BRAS management](manual_bras)
-  - [user management](manual_subscribe)
-  - [Online query](manual_online)
-  - [Web log](manual_ticket)
-  - [Syslog](manual_syslog)
+- [Docker Deploy](docker_deploy)
+- [Web Admin](WebAdmin)
 - [RouterOS Integration Guide]()
-  - [docking to RADIUS](routeros_radius_config)
-  - [Docking Hotspot](routeros_hotspot_config)
+  - [Radius configuration](routeros_radius_config)
+  - [TR069 configuration](routeros_tr069_config)
+
 
 API Interface
 ==========================================================
 
-- [API Interface Description](api_desc)
-- [Configuration Management API](api_config)
-- [BRAS Management API](api_bras)
+- [Api authentication](api_authentication)
+- [CPE Management API](api_cpe)
+- [VPE Management API](api_vpe)
 - [User Management API](api_subscribe)
 - [Online user API](api_online)
-- [Weblog API](api_ticket)
-- [Syslog API](api_syslog)
+- [TR069 API](api_tr069)
+- [Logging API](api_logging)
 
 Related links
 ==========================================================
