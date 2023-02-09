@@ -16,7 +16,7 @@ TOUGHRADIUS not only offers a user-friendly system interface, but also boasts po
 TOUGHRADIUS utilizes advanced Golang technology in the development of its system core, delivering exceptional system performance and a convenient deployment experience.
 ## System structure
 
-![architecture](assets/architecture.png)
+![architecture](https://raw.githubusercontent.com/talkincode/toughradius/main/assets/architecture.png)
 
 
 ## System features
