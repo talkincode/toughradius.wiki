@@ -3,7 +3,6 @@ Introduces
 
 - [Project Profile](home)
 - [open source license](license)
-- [Feature list](features)
 - [Technology realization](technology)
 
 
