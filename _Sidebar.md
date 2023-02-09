@@ -8,7 +8,7 @@ User Guide
 ==========================================================
 
 - [quickstart](quickstart)
-- [Docker Deploy](docker_deploy)
+- [Docker Deployment](docker_deploy)
 - [Web Admin](WebAdmin)
 - [RouterOS Integration Guide]()
   - [Radius configuration](routeros_radius_config)
