@@ -15,6 +15,8 @@ User Guide
 - [VPE(BRAS) Management Configuratio](VPE-Management-Configuratio)
 - [RouterOS Radius Integration Guide](RouterOS-Radius-Integration-Guide)
 - [TR069 certificate](TR069-Certificate)
+- [TR069 Preset template](TR069-Preset-template)
+
 
 Related links
 ==========================================================
