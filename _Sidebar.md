@@ -11,10 +11,7 @@ User Guide
 - [Database Setup](Database-Setup)
 - [Docker Deployment](Docker-Deployment)
 - [VPE(BRAS) Management Configuratio](VPE-Management-Configuratio)
-- [RouterOS Integration Guide]()
-  - [Radius configuration](routeros_radius_config)
-  - [TR069 configuration](routeros_tr069_config)
-
+- [RouterOS Radius Integration Guide](RouterOS-Radius-Integration-Guide)
 
 Related links
 ==========================================================
