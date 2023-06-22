@@ -2,12 +2,12 @@ Introduces
 ================================================
 
 - [Project Profile](home)
-- [open source license](license)
+- [Open source license](license)
 
 User Guide
 ==========================================================
 
-- [quickstart](quickstart)
+- [Quickstart](quickstart)
 - [Docker Deployment](docker_deploy)
 - [VPE(BRAS) Management Configuratio](VPE-Management-Configuratio)
 - [RouterOS Integration Guide]()
