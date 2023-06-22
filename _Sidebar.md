@@ -8,6 +8,7 @@ User Guide
 ==========================================================
 
 - [QuickStart](quickstart)
+- [Explanation of nouns](Explanation-of-nouns)
 - [Database Setup](Database-Setup)
 - [Docker Deployment](Docker-Deployment)
 - [VPE(BRAS) Management Configuratio](VPE-Management-Configuratio)
