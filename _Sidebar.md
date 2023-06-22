@@ -9,7 +9,7 @@ User Guide
 
 - [quickstart](quickstart)
 - [Docker Deployment](docker_deploy)
-- [VPE Management Configuratio](VPE-Management-Configuratio)
+- [VPE(BRAS) Management Configuratio](VPE-Management-Configuratio)
 - [RouterOS Integration Guide]()
   - [Radius configuration](routeros_radius_config)
   - [TR069 configuration](routeros_tr069_config)
