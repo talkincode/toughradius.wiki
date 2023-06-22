@@ -20,7 +20,7 @@ API Interface
 
 - [Api authentication](api_authentication)
 - [CPE Management API](api_cpe)
-- [VPE Management API](api_vpe)
+- [VPE Management Configuratio](vpe_management)
 - [User Management API](api_subscribe)
 - [Online user API](api_online)
 - [TR069 API](api_tr069)
