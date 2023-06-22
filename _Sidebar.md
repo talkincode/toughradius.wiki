@@ -16,17 +16,6 @@ User Guide
   - [TR069 configuration](routeros_tr069_config)
 
 
-API Interface
-==========================================================
-
-- [Api authentication](api_authentication)
-- [CPE Management API](api_cpe)
-- [VPE Management Configuratio](vpe_management)
-- [User Management API](api_subscribe)
-- [Online user API](api_online)
-- [TR069 API](api_tr069)
-- [Logging API](api_logging)
-
 Related links
 ==========================================================
 
