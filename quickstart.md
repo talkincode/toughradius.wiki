@@ -39,6 +39,14 @@ Before proceeding, make sure that you have created the database and that the dat
 Modifying configuration file [/etc/toughradius.yml](Configuration.md)
 
 
+> The following installation method will download and build the latest toughradius version (Support for v8.0.2 and later)
+
+```bash
+go install github.com/talkincode/toughradius/v8@v8.0.2
+
+toughradius -install
+```
+
 Start the service with the following commands
 
     systemctl enable toughradius
