@@ -9,7 +9,7 @@
 
 ### Database initialization
 
-> Please do the installation and configuration yourself, first make sure your database server is running.
+> Please do the installation and configuration yourself, first make sure your database server is running. [Database Setup](https://github.com/talkincode/toughradius/wiki/Database-Setup)
 
 Running database creation scripts and creating dedicated users
 
