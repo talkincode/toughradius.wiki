@@ -56,4 +56,4 @@ Start the service with the following commands
 
 Open the browser and enter the URL: `http://your-ip:1816`
 
-The default username and password are admin/toughradius
+The default username and password are `admin/toughradius`
