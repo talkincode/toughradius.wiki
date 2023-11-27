@@ -20,7 +20,7 @@ TOUGHRADIUS uses advanced Golang technology to develop the system core, providin
 
 ## System structure
 
-![architecture](assets/architecture.png)
+![architecture](https://github.com/talkincode/toughradius/blob/main/assets/architecture.png)
 
 
 ## System features
