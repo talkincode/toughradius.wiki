@@ -42,6 +42,13 @@ Modifying configuration file [/etc/toughradius.yml](Configuration.md)
 > The following installation method will download and build the latest toughradius version (Support for v8.0.2 and later)
 
 ```bash
+# If you don't have golang installed on your server, use the following method to install it 
+
+wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
+rm -rf /usr/local/go && tar -C /usr/local -xzf go1.21.6.linux-amd64.tar.gz
+export PATH=$PATH:/usr/local/go/bin
+
+# Install toughradius using the go command
 go install github.com/talkincode/toughradius/v8@latest
 
 toughradius -install
