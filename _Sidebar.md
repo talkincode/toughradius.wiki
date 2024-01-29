@@ -18,6 +18,10 @@ User Guide
 - [TR069 certificate](TR069-Certificate)
 - [TR069 Preset template](TR069-Preset-template)
 
+Test Case
+=========================================================
+- [EAP-MSCHAPV2](EAP-MSCHAPV2-Test)
+
 
 Related links
 ==========================================================
