@@ -1,6 +1,18 @@
 ## Quick start
 
-[中文](quickstart_cn)
+### Quick Install
+
+- Use curl 
+
+```bash
+sudo bash -c "$(curl -fsSL https://raw.githubusercontent.com/talkincode/toughradius/main/installer.sh)"
+```
+
+- Use wget
+
+```bash
+sudo bash -c "$(wget https://raw.githubusercontent.com/talkincode/toughradius/main/installer.sh -O -)"
+```
 
 ### System environment dependencies
 
@@ -21,7 +33,7 @@ GRANT ALL PRIVILEGES ON DATABASE toughradius TO toughradius;
 
 ### Installation and Configuration
 
-Let's take v8.0.1 as an example
+Let's take v8.0.6 as an example
 
 Download the software distribution from [Releases Page](https://github.com/talkincode/toughradius/releases)
 
@@ -39,16 +51,9 @@ Before proceeding, make sure that you have created the database and that the dat
 Modifying configuration file [/etc/toughradius.yml](Configuration.md)
 
 
-> The following installation method will download and build the latest toughradius version (Support for v8.0.2 and later)
+> The following installation method will download and build the latest toughradius version 
 
 ```bash
-# If you don't have golang installed on your server, use the following method to install it 
-
-wget https://go.dev/dl/go1.21.6.linux-amd64.tar.gz
-rm -rf /usr/local/go && tar -C /usr/local -xzf go1.21.6.linux-amd64.tar.gz
-export PATH=$PATH:/usr/local/go/bin
-
-# Install toughradius using the go command
 go install github.com/talkincode/toughradius/v8@latest
 
 toughradius -install
