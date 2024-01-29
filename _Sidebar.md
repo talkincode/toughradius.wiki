@@ -20,6 +20,7 @@ User Guide
 
 Test Case
 =========================================================
+- [EAP-MD5](EAP-MD5-Test)
 - [EAP-MSCHAPV2](EAP-MSCHAPV2-Test)
 
 
